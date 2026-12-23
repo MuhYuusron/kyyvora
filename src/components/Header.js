@@ -100,6 +100,7 @@ function Header() {
           buildScene={walkerBuilder}
           cameraPosition={[0, 0.24, 5.3]}
           fov={34}
+          alwaysActive={true}
           ariaLabel="Karakter 3D kartun berjalan-jalan di antara logo Kyyvora dan menu Beranda"
         />
       </div>

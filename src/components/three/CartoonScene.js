@@ -3,11 +3,11 @@ import * as THREE from 'three';
 import { disposeScene, setupCartoonLights } from './toonUtils';
 
 /**
- * Reusable, performance-conscious Three.js canvas wrapper for cel-shaded 3D cartoon scenes.
- * - Pauses rendering automatically when scrolled out of view.
- * - Smoothly tracks pointer position for playful parallax.
- * - Disposes GPU resources cleanly on unmount.
- * - Falls back gracefully if WebGL is unavailable.
+ * Reusable, mobile-safe Three.js canvas wrapper for cel-shaded 3D cartoon scenes.
+ * - Lazily mounts WebGL only when near the viewport to stay well under mobile
+ *   WebGL context limits (Android/iOS/Instagram WebView cap ~4-8 active contexts).
+ * - Cleans up GPU resources when far off-screen or unmounted.
+ * - Handles `webglcontextlost` gracefully so broken [x] boxes never appear.
  */
 function CartoonScene({
   buildScene,
@@ -17,16 +17,42 @@ function CartoonScene({
   style = {},
   fallback = null,
   ariaLabel = 'Animasi 3D kartun',
+  alwaysActive = false,
 }) {
   const containerRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
+  const [inView, setInView] = useState(alwaysActive);
   const [webglFailed, setWebglFailed] = useState(false);
 
   const [camX, camY, camZ] = cameraPosition;
 
+  // Track proximity to viewport so only nearby scenes consume a WebGL context
+  useEffect(() => {
+    if (alwaysActive) {
+      setInView(true);
+      return undefined;
+    }
+    const container = containerRef.current;
+    if (!container || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      entries => {
+        const visible = entries.some(entry => entry.isIntersecting);
+        setInView(visible);
+      },
+      { rootMargin: '180px 0px', threshold: 0.01 }
+    );
+    observer.observe(container);
+
+    return () => observer.disconnect();
+  }, [alwaysActive]);
+
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return undefined;
+    if (!container || !inView || webglFailed) return undefined;
 
     let renderer;
     try {
@@ -40,16 +66,28 @@ function CartoonScene({
       return undefined;
     }
 
-    const width = container.clientWidth || 320;
-    const height = container.clientHeight || 320;
+    const canvas = renderer.domElement;
+    const width = Math.max(1, container.clientWidth || 160);
+    const height = Math.max(1, container.clientHeight || 64);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);
 
+    canvas.style.display = 'block';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.background = 'transparent';
+
     container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+    container.appendChild(canvas);
+
+    const handleContextLost = event => {
+      event.preventDefault();
+      setWebglFailed(true);
+    };
+    canvas.addEventListener('webglcontextlost', handleContextLost, false);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 50);
@@ -88,21 +126,11 @@ function CartoonScene({
     });
     resizeObserver.observe(container);
 
-    let isVisible = true;
     let rafId = null;
     const clock = new THREE.Clock();
 
-    const observer = new IntersectionObserver(
-      entries => {
-        isVisible = entries.some(entry => entry.isIntersecting);
-      },
-      { threshold: 0.02 }
-    );
-    observer.observe(container);
-
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
-      if (!isVisible) return;
 
       const elapsed = clock.getElapsedTime();
       const pointer = pointerRef.current;
@@ -120,33 +148,34 @@ function CartoonScene({
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      observer.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       container.removeEventListener('pointerleave', handlePointerLeave);
+      canvas.removeEventListener('webglcontextlost', handleContextLost, false);
       disposeScene(scene);
+      renderer.forceContextLoss();
       renderer.dispose();
-      if (renderer.domElement && renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
+      if (canvas && canvas.parentNode === container) {
+        container.removeChild(canvas);
       }
     };
-  }, [buildScene, camX, camY, camZ, fov]);
+  }, [buildScene, camX, camY, camZ, fov, inView, webglFailed]);
 
   if (webglFailed) {
-    return (
+    return fallback ? (
       <div className={`cartoon-scene-fallback ${className}`} style={style} aria-label={ariaLabel}>
         {fallback}
       </div>
-    );
+    ) : null;
   }
 
   return (
     <div
       ref={containerRef}
       className={`cartoon-scene-canvas ${className}`}
-      style={{ width: '100%', height: '100%', ...style }}
-      role="img"
-      aria-label={ariaLabel}
+      style={{ width: '100%', height: '100%', background: 'transparent', ...style }}
+      aria-label={ariaLabel || undefined}
+      aria-hidden={ariaLabel ? undefined : true}
     />
   );
 }

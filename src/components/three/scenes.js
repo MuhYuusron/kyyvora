@@ -1313,16 +1313,25 @@ export function buildNavbarWalkerScene(scene) {
     const dt = Math.min(0.05, Math.max(0, elapsed - lastElapsed));
     lastElapsed = elapsed;
 
-    let limit = 3.2;
+    let limit = 2.0;
     if (camera) {
       const halfHeight =
         Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
       const halfWidth = halfHeight * camera.aspect;
+      // Dynamically scale the 3-character group down slightly on narrow mobile navbars
+      // so all 3 buddies always stay fully visible between Kyyvora and the menu button
+      const formationHalfWidth = 1.95;
+      const autoScale =
+        halfWidth < formationHalfWidth
+          ? Math.max(0.45, halfWidth / (formationHalfWidth + 0.2))
+          : 1;
+      trioGroup.scale.setScalar(autoScale);
+
       // Stay strictly inside the lane between "Kyyvora" (a) and "Beranda" (B)
-      limit = Math.max(0, halfWidth - 1.9);
+      limit = Math.max(0, halfWidth - formationHalfWidth * autoScale);
     }
 
-    const walkSpeed = limit > 0.1 ? Math.max(0.9, Math.min(1.55, limit * 0.36)) : 0;
+    const walkSpeed = limit > 0.1 ? Math.max(0.85, Math.min(1.55, limit * 0.36)) : 0;
     groupX += dir * walkSpeed * dt;
     if (groupX > limit) {
       groupX = limit;
