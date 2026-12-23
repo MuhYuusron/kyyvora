@@ -1,86 +1,115 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaFacebook, FaInstagram, FaTwitter, FaLinkedin } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp, FaEnvelope } from 'react-icons/fa';
+import { useContent } from '../context/ContentContext';
 import './Footer.css';
 
 function Footer() {
+  const { content } = useContent();
+
   return (
     <footer className="footer">
-      <div className="footer-content">
-        <motion.div 
-          className="footer-section"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h3 className="footer-title">KYYVORA</h3>
-          <p>Solusi digital terpercaya untuk kebutuhan Anda</p>
-          <div className="social-icons">
-            <motion.a 
-              href="#" 
-              className="social-icon"
-              whileHover={{ scale: 1.2, rotate: 360 }}
-              transition={{ duration: 0.3 }}
-            >
-              <FaFacebook />
-            </motion.a>
-            <motion.a 
-              href="#" 
-              className="social-icon"
-              whileHover={{ scale: 1.2, rotate: 360 }}
-              transition={{ duration: 0.3 }}
+      <div className="footer-inner">
+        <div className="footer-brand-col">
+          <div className="footer-logo-row">
+            <span className="logo-badge">K</span>
+            <h3 className="footer-brand-title">Kyyvora</h3>
+          </div>
+          <p className="footer-tagline">Undangan Digital &amp; Website Profesional</p>
+          <p className="footer-desc">
+            Membantu momen spesial dan bisnis Anda tampil lebih berkesan, modern, dan mudah diakses
+            dari mana saja.
+          </p>
+          <div className="footer-socials">
+            <motion.a
+              href={`https://instagram.com/${content.contact.instagram || 'kyyymuhh'}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-btn"
+              whileHover={{ y: -3, rotate: -6 }}
+              aria-label="Instagram"
             >
               <FaInstagram />
             </motion.a>
-            <motion.a 
-              href="#" 
-              className="social-icon"
-              whileHover={{ scale: 1.2, rotate: 360 }}
-              transition={{ duration: 0.3 }}
+            <motion.a
+              href={`https://wa.me/${content.contact.whatsapp.replace(/[^0-9]/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-btn"
+              whileHover={{ y: -3, rotate: 6 }}
+              aria-label="WhatsApp"
             >
-              <FaTwitter />
+              <FaWhatsapp />
             </motion.a>
-            <motion.a 
-              href="#" 
-              className="social-icon"
-              whileHover={{ scale: 1.2, rotate: 360 }}
-              transition={{ duration: 0.3 }}
+            <motion.a
+              href={`mailto:${content.contact.email}`}
+              className="footer-social-btn"
+              whileHover={{ y: -3, rotate: -6 }}
+              aria-label="Gmail"
             >
-              <FaLinkedin />
+              <FaEnvelope />
             </motion.a>
           </div>
-        </motion.div>
-        <motion.div 
-          className="footer-section"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          <h4>LAYANAN</h4>
+        </div>
+
+        <div className="footer-col">
+          <h4>Layanan</h4>
           <ul>
-            <li>Pembuatan Website</li>
-            <li>Undangan Digital</li>
+            <li>
+              <a href="#services">Undangan Digital</a>
+            </li>
+            <li>
+              <a href="#services">Pembuatan Website</a>
+            </li>
+            <li>
+              <a href="#contact">Konsultasi Gratis</a>
+            </li>
           </ul>
-        </motion.div>
-        <motion.div 
-          className="footer-section"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <h4>KONTAK</h4>
+        </div>
+
+        <div className="footer-col">
+          <h4>Navigasi</h4>
           <ul>
-            <li>Email: muhammadyuusronn@gmail.com</li>
-            <li>WA: +62 858-9363-8145</li>
-            <li>Bekasi, Jawa Barat</li>
+            <li>
+              <a href="#home">Beranda</a>
+            </li>
+            <li>
+              <a href="#about">Tentang Kami</a>
+            </li>
+            <li>
+              <a href="#contact">Hubungi Kami</a>
+            </li>
+            <li>
+              <a href="/admin">Admin Panel</a>
+            </li>
           </ul>
-        </motion.div>
+        </div>
+
+        <div className="footer-col">
+          <h4>Kontak</h4>
+          <ul className="footer-contact-list">
+            <li>
+              <FaEnvelope />
+              <a href={`mailto:${content.contact.email}`}>{content.contact.email}</a>
+            </li>
+            <li>
+              <FaWhatsapp />
+              <a
+                href={`https://wa.me/${content.contact.whatsapp.replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {content.contact.whatsapp}
+              </a>
+            </li>
+            <li className="footer-location">{content.contact.location}</li>
+          </ul>
+        </div>
       </div>
+
       <div className="footer-bottom">
-        <p>© 2026 KYYVORA. ALL RIGHTS RESERVED.</p>
+        <p>© {new Date().getFullYear()} Kyyvora. Semua hak dilindungi.</p>
+        <p className="footer-badge-pill">Dibuat dengan detail di Bekasi</p>
       </div>
     </footer>
   );

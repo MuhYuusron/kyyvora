@@ -1,104 +1,82 @@
-import React, { useState } from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { FaCheckCircle, FaUsers, FaHeadset } from 'react-icons/fa';
+import { FaHeart, FaLaptopCode, FaSmileBeam } from 'react-icons/fa';
 import { useContent } from '../context/ContentContext';
+import CartoonScene from './three/CartoonScene';
+import SectionBg3D from './three/SectionBg3D';
+import { buildAboutMascotScene } from './three/scenes';
+import { buildAboutBgScene } from './three/backgroundScenes';
 import './About.css';
 
 function About() {
   const { content } = useContent();
-  const [imageError, setImageError] = useState(false);
+  const mascotBuilder = useMemo(() => buildAboutMascotScene, []);
+  const aboutBgBuilder = useMemo(() => buildAboutBgScene, []);
 
-  const statsIcons = [
-    <FaCheckCircle />,
-    <FaUsers />,
-    <FaHeadset />
+  const statStyles = [
+    { icon: <FaHeart />, bg: 'var(--bg-peach)', accent: 'var(--vermilion)' },
+    { icon: <FaLaptopCode />, bg: 'var(--bg-sky)', accent: 'var(--cobalt)' },
+    { icon: <FaSmileBeam />, bg: 'var(--bg-mint)', accent: 'var(--matcha)' },
   ];
 
   return (
     <section id="about" className="about">
-      <div className="about-content">
-        <motion.h2 
-          className="section-title"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          {content.about.title}
-        </motion.h2>
-
-        <motion.div 
-          className="about-image"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <motion.div 
-            className="image-placeholder neo-brutal-border"
-            animate={{ 
-              rotateY: [0, 10, 0, -10, 0],
-            }}
-            transition={{ 
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
+      <SectionBg3D buildScene={aboutBgBuilder} />
+      <div className="about-inner">
+        <div className="about-layout">
+          <motion.div
+            className="about-3d-col"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: [0.34, 1.56, 0.64, 1] }}
           >
-            {!imageError ? (
-              <img 
-                src="/Foto/tentang.png" 
-                alt="Tentang Kyyvora" 
-                className="about-image-img"
-                onError={() => setImageError(true)}
-              />
-            ) : (
-              <motion.span 
-                className="placeholder-text"
-                animate={{ 
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{ 
-                  duration: 2,
-                  repeat: Infinity,
-                }}
-              >
-                🎯
-              </motion.span>
-            )}
+            <div className="about-stage-card">
+              <span className="about-sticker">Buddy Kyyvora</span>
+              <div className="about-3d-viewport">
+                <CartoonScene
+                  buildScene={mascotBuilder}
+                  cameraPosition={[0, 0.25, 6.2]}
+                  fov={38}
+                  ariaLabel="Maskot robot kreatif 3D kartun Kyyvora memakai baret merah"
+                  fallback={<span>🎨</span>}
+                />
+              </div>
+            </div>
           </motion.div>
-        </motion.div>
 
-        <motion.p 
-          className="about-description"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          {content.about.description}
-        </motion.p>
+          <motion.div
+            className="about-copy-col"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="section-kicker about-kicker">Tentang Kyyvora</span>
+            <h2 className="section-title">{content.about.title}</h2>
+            <p className="about-description">{content.about.description}</p>
 
-        <div className="stats">
-          {content.about.stats.map((stat, index) => (
-            <motion.div 
-              key={index}
-              className="stat-item neo-brutal-border"
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ 
-                scale: 1.1,
-                rotate: [0, -5, 5, 0],
-                transition: { duration: 0.3 }
-              }}
-            >
-              <div className="stat-icon">{statsIcons[index]}</div>
-              <div className="stat-number">{stat.number}</div>
-              <div className="stat-label">{stat.label}</div>
-            </motion.div>
-          ))}
+            <div className="about-stats-grid">
+              {content.about.stats.map((stat, index) => {
+                const st = statStyles[index % statStyles.length];
+                return (
+                  <motion.div
+                    key={index}
+                    className="about-stat-card"
+                    style={{ background: st.bg }}
+                    whileHover={{ y: -5, rotate: index % 2 === 0 ? -2 : 2 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+                  >
+                    <span className="stat-badge" style={{ background: st.accent }}>
+                      {st.icon}
+                    </span>
+                    <strong className="stat-number">{stat.number}</strong>
+                    <span className="stat-label">{stat.label}</span>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

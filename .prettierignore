@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Production build
+build/
+dist/
+
+# Logs
+*.log
+
+# Cache
+.cache/
+.vscode/
+.idea/
+
+# Package manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Public assets
+public/

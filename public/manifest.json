@@ -1,25 +1,29 @@
 {
   "short_name": "Kyyvora",
-  "name": "Kyyvora - Jasa Website & Undangan Digital",
+  "name": "Kyyvora - Digital Solutions",
+  "description": "Professional web development, digital invitations, UI/UX design, and branding services",
   "icons": [
     {
-      "src": "kyyvora.png",
+      "src": "favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/png"
+      "type": "image/x-icon"
     },
     {
-      "src": "kyyvora.png",
+      "src": "logo192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any maskable"
     },
     {
-      "src": "kyyvora.png",
+      "src": "logo512.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any maskable"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#FFE66D",
-  "background_color": "#ffffff"
+  "theme_color": "#FFE500",
+  "background_color": "#ffffff",
+  "orientation": "portrait"
 }

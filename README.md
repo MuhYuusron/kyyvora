@@ -1,6 +1,20 @@
-# Kyyvora Website - Neo Brutalism Design
+<div align="center">
+
+# 🎨 Kyyvora Website
+
+**Modern Neo Brutalism Design with Admin Panel**
+
+[![React](https://img.shields.io/badge/React-19.2.6-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://reactjs.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](docs/CONTRIBUTING.md)
 
 Website modern dengan tema Neo Brutalism untuk Kyyvora - platform penyedia jasa digital lengkap dengan Admin Panel.
+
+[Demo](#) • [Documentation](docs/) • [Report Bug](#) • [Request Feature](#)
+
+</div>
+
+---
 
 ## ✨ Fitur Utama
 
@@ -54,27 +68,50 @@ Untuk mengakses Admin Panel:
 
 ```
 kyyvora-website/
+├── docs/                           # 📚 Dokumentasi
+│   ├── ADMIN_GUIDE.md             # Panduan Admin Panel
+│   ├── DEPLOYMENT.md              # Panduan Deployment
+│   ├── IMAGE_GUIDE.md             # Panduan Gambar
+│   ├── PROJECT_SUMMARY.md         # Ringkasan Project
+│   └── CHANGELOG.md               # Riwayat Perubahan
 ├── public/
+│   ├── assets/
+│   │   └── images/                # 🖼️ Image assets
+│   │       ├── logo.png           # Logo navbar
+│   │       ├── about.png          # Gambar About section
+│   │       └── README.md          # Panduan image assets
+│   ├── favicon.ico
+│   ├── logo192.png
+│   ├── logo512.png
+│   ├── manifest.json
+│   ├── robots.txt
 │   └── index.html
 ├── src/
-│   ├── components/
-│   │   ├── Header.js & Header.css
+│   ├── components/                # ⚛️ React Components
+│   │   ├── Header.js
 │   │   ├── Hero.js & Hero.css
 │   │   ├── Services.js & Services.css
 │   │   ├── About.js & About.css
 │   │   ├── Contact.js & Contact.css
 │   │   ├── Footer.js & Footer.css
+│   │   ├── LoadingScreen.js & LoadingScreen.css
 │   │   ├── ScrollToTop.js & ScrollToTop.css
+│   │   ├── Notification.js & Notification.css
+│   │   ├── Ballpit.js
 │   │   └── ProtectedRoute.js
-│   ├── pages/
+│   ├── pages/                     # 📄 Pages
 │   │   ├── Home.js
 │   │   ├── AdminLogin.js & AdminLogin.css
 │   │   └── AdminDashboard.js & AdminDashboard.css
-│   ├── context/
+│   ├── context/                   # 🗂️ Context API
 │   │   └── ContentContext.js
-│   ├── App.js
-│   └── App.css
-└── package.json
+│   ├── App.js & App.css
+│   ├── index.js & index.css
+│   └── setupTests.js
+├── .env.example                   # Environment variables template
+├── .gitignore
+├── package.json
+└── README.md                      # 📖 You are here
 ```
 
 ## 🎨 Teknologi yang Digunakan
@@ -184,7 +221,47 @@ Jika ada pertanyaan atau masalah, hubungi:
 - Email: info@kyyvora.com
 - WhatsApp: +62 812-3456-7890
 
+## 📚 Dokumentasi Tambahan
+
+Untuk informasi lebih detail, lihat folder [`docs/`](docs/):
+
+- 📖 **[ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md)** - Panduan lengkap Admin Panel
+- 🚀 **[DEPLOYMENT.md](docs/DEPLOYMENT.md)** - Cara deploy ke berbagai platform
+- 🖼️ **[IMAGE_GUIDE.md](docs/IMAGE_GUIDE.md)** - Panduan menambah dan optimize gambar
+- 📁 **[FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md)** - Struktur folder detail
+- 🤝 **[CONTRIBUTING.md](docs/CONTRIBUTING.md)** - Panduan kontribusi
+- 📋 **[PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md)** - Ringkasan dan arsitektur project
+- 📝 **[CHANGELOG.md](docs/CHANGELOG.md)** - Riwayat perubahan dan update
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read our [Contributing Guide](docs/CONTRIBUTING.md) untuk detail tentang code of conduct dan proses submit pull requests.
+
 ## 📄 License
 
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👥 Authors
+
+**KYYVORA Team**
+- Website: [kyyvora.com](#)
+- Email: info@kyyvora.com
+- WhatsApp: +62 812-3456-7890
+
+## 🙏 Acknowledgments
+
+- Design inspiration dari Neo Brutalism movement
+- Icons dari [React Icons](https://react-icons.github.io/react-icons/)
+- Animations powered by [Framer Motion](https://www.framer.com/motion/)
+- 3D effects menggunakan [Three.js](https://threejs.org/)
+
+---
+
+<div align="center">
+
+**Made with ❤️ by KYYVORA**
+
 © 2024 KYYVORA. All Rights Reserved.
+
+</div>
 

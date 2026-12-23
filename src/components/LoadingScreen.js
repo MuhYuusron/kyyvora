@@ -4,48 +4,42 @@ import './LoadingScreen.css';
 
 function LoadingScreen() {
   return (
-    <motion.div 
+    <motion.div
       className="loading-screen"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      exit={{ opacity: 0, y: -24 }}
+      transition={{ duration: 0.45, ease: 'easeInOut' }}
     >
       <div className="loading-content">
-        <motion.div 
-          className="loading-logo"
-          animate={{ 
-            scale: [1, 1.2, 1],
-            rotate: [0, 360]
-          }}
-          transition={{ 
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        >
-          <div className="logo-box box-yellow"></div>
-          <div className="logo-box box-cyan"></div>
-          <div className="logo-box box-red"></div>
-        </motion.div>
-        <motion.h1 
-          className="loading-title"
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-        >
-          KYYVORA
-        </motion.h1>
-        <motion.div 
-          className="loading-bar neo-brutal-border"
-          initial={{ width: 0 }}
-          animate={{ width: "100%" }}
-          transition={{ duration: 2 }}
-        >
-          <motion.div 
+        <div className="loading-blocks">
+          <motion.span
+            className="load-toy load-vermilion"
+            animate={{ y: [0, -18, 0], rotate: [-6, 6, -6] }}
+            transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.span
+            className="load-toy load-marigold"
+            animate={{ y: [0, -18, 0], rotate: [6, -6, 6] }}
+            transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut', delay: 0.15 }}
+          />
+          <motion.span
+            className="load-toy load-matcha"
+            animate={{ y: [0, -18, 0], rotate: [-5, 5, -5] }}
+            transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+          />
+        </div>
+
+        <h1 className="loading-title">Kyyvora</h1>
+        <p className="loading-subtitle">Menyiapkan studio digital kamu...</p>
+
+        <div className="loading-bar">
+          <motion.div
             className="loading-progress"
-            animate={{ x: ["-100%", "100%"] }}
-            transition={{ duration: 1, repeat: Infinity }}
-          ></motion.div>
-        </motion.div>
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1.85, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </div>
       </div>
     </motion.div>
   );

@@ -1,72 +1,79 @@
 .loading-screen {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-color: #fff;
+  inset: 0;
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(30, 24, 46, 0.08) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
 }
 
 .loading-content {
   text-align: center;
+  padding: 24px;
 }
 
-.loading-logo {
-  position: relative;
-  width: 150px;
-  height: 150px;
-  margin: 0 auto 40px;
+.loading-blocks {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
-.logo-box {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  border: 4px solid #000;
+.load-toy {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: inline-block;
 }
 
-.box-yellow {
-  background-color: #FFE500;
-  top: 0;
-  left: 0;
-  transform: rotate(15deg);
+.load-vermilion {
+  background: var(--vermilion);
 }
 
-.box-cyan {
-  background-color: #00F0FF;
-  top: 30px;
-  left: 45px;
-  transform: rotate(-15deg);
+.load-marigold {
+  background: var(--marigold);
+  border-radius: 50%;
 }
 
-.box-red {
-  background-color: #FF6B6B;
-  top: 60px;
-  left: 15px;
-  transform: rotate(30deg);
+.load-matcha {
+  background: var(--matcha);
 }
 
 .loading-title {
-  font-size: 48px;
-  font-weight: 900;
-  margin-bottom: 40px;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.loading-subtitle {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
 }
 
 .loading-bar {
-  width: 300px;
-  height: 30px;
-  background-color: #f5f5f5;
+  width: 240px;
+  height: 16px;
   margin: 0 auto;
+  background: var(--bg-ivory);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
   overflow: hidden;
-  position: relative;
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .loading-progress {
-  width: 50%;
+  width: 100%;
   height: 100%;
-  background-color: #FFE500;
+  background: linear-gradient(90deg, var(--vermilion), var(--marigold), var(--matcha));
+  transform-origin: left;
 }

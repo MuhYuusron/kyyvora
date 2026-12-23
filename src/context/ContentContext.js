@@ -7,53 +7,73 @@ export const useContent = () => useContext(ContentContext);
 export const ContentProvider = ({ children }) => {
   const [content, setContent] = useState({
     hero: {
-      title: 'SOLUSI TERBAIK UNTUK',
-      highlight: 'KEBUTUHAN DIGITAL',
-      subtitle: 'Kami menyediakan jasa pembuatan website profesional dan undangan digital yang modern dan elegan untuk berbagai kebutuhan Anda',
-      ctaText: 'MULAI SEKARANG'
+      title: 'CIPTAKAN MOMEN SPESIAL',
+      highlight: 'DENGAN SENTUHAN DIGITAL',
+      subtitle:
+        'Undangan digital yang elegan dan website profesional untuk memperkenalkan bisnis Anda. Kami hadirkan solusi digital yang memorable, modern, dan mudah diakses.',
+      ctaText: 'LIHAT LAYANAN',
+      ctaSecondary: 'HUBUNGI KAMI',
     },
     services: [
       {
         id: 1,
-        title: 'PEMBUATAN WEBSITE',
-        description: 'Website profesional, modern, dan responsif untuk bisnis, portfolio, company profile, dan berbagai kebutuhan digital Anda',
-        color: '#FFE66D',
-        icon: '💻'
+        title: 'UNDANGAN DIGITAL',
+        description:
+          'Undangan pernikahan, ulang tahun, atau acara spesial yang interaktif dan elegan. Dilengkapi fitur RSVP, Google Maps, countdown timer, gallery foto, dan musik background. Mudah dibagikan via WhatsApp & sosial media.',
+        color: '#FFE500',
+        icon: '💌',
+        features: [
+          'Desain Custom',
+          'RSVP Online',
+          'Google Maps',
+          'Gallery Foto',
+          'Musik & Countdown',
+          'Unlimited Edit',
+        ],
       },
       {
         id: 2,
-        title: 'UNDANGAN DIGITAL',
-        description: 'Undangan digital yang elegan dan interaktif untuk pernikahan, ulang tahun, acara perusahaan, dan berbagai event spesial Anda',
-        color: '#FF6B9D',
-        icon: '💌'
-      }
+        title: 'PEMBUATAN WEBSITE',
+        description:
+          'Website profesional untuk bisnis, company profile, portfolio, atau toko online. Responsive di semua device, loading cepat, SEO friendly, dan mudah dikelola. Cocok untuk UMKM, startup, atau personal branding.',
+        color: '#00F0FF',
+        icon: '🌐',
+        features: [
+          'Responsive Design',
+          'SEO Friendly',
+          'Loading Cepat',
+          'Admin Panel',
+          'Free Domain 1 Tahun',
+          'Support 24/7',
+        ],
+      },
     ],
     about: {
-      title: 'TENTANG KYYVORA',
-      description: 'Kyyvora adalah platform penyedia jasa digital terpercaya yang fokus pada pembuatan website dan undangan digital. Dengan pengalaman dan dedikasi tinggi, saya berkomitmen memberikan hasil terbaik dengan desain modern dan kualitas premium untuk setiap proyek Anda.',
+      title: 'KENAPA PILIH KYYVORA?',
+      description:
+        'Kyyvora fokus menghadirkan undangan digital dan website yang tidak hanya tampil cantik, tapi juga fungsional dan mudah digunakan. Setiap project kami kerjakan dengan detail, kreativitas, dan dedikasi penuh untuk memastikan hasil yang memuaskan. Kami percaya bahwa setiap momen spesial dan bisnis Anda layak mendapat sentuhan digital terbaik.',
       stats: [
-        { number: '10+', label: 'Website Dibuat' },
-        { number: '80+', label: 'Undangan Digital' },
-        { number: '24/7', label: 'Support' }
-      ]
+        { number: '100+', label: 'Undangan Digital' },
+        { number: '50+', label: 'Website Dibuat' },
+        { number: '99%', label: 'Kepuasan Klien' },
+      ],
     },
     contact: {
       email: 'muhammadyuusronn@gmail.com',
       whatsapp: '+62 858-9363-8145',
-      location: 'Bekasi, Jawa Barat'
-    }
+      instagram: 'kyyymuhh',
+      location: 'Bekasi, Indonesia',
+    },
   });
 
   const updateContent = (section, data) => {
     setContent(prev => ({
       ...prev,
-      [section]: data
+      [section]: data,
     }));
   };
 
   return (
-    <ContentContext.Provider value={{ content, updateContent }}>
-      {children}
-    </ContentContext.Provider>
+    <ContentContext.Provider value={{ content, updateContent }}>{children}</ContentContext.Provider>
   );
 };
