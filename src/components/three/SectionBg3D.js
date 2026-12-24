@@ -8,11 +8,11 @@ import CartoonScene from './CartoonScene';
  */
 function SectionBg3D({ buildScene, className = '' }) {
   const [isDesktop, setIsDesktop] = useState(
-    typeof window !== 'undefined' ? window.innerWidth > 900 : true
+    typeof window !== 'undefined' ? window.innerWidth > 1080 : true
   );
 
   useEffect(() => {
-    const check = () => setIsDesktop(window.innerWidth > 900);
+    const check = () => setIsDesktop(window.innerWidth > 1080);
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
   }, []);
