@@ -79,9 +79,6 @@ function Footer() {
             <li>
               <a href="#contact">Hubungi Kami</a>
             </li>
-            <li>
-              <a href="/admin">Admin Panel</a>
-            </li>
           </ul>
         </div>
 
