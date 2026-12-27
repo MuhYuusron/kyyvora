@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaWhatsapp, FaStar } from 'react-icons/fa';
+import { FaArrowRight, FaWhatsapp } from 'react-icons/fa';
 import { useContent } from '../context/ContentContext';
 import CartoonScene from './three/CartoonScene';
 import SectionBg3D from './three/SectionBg3D';
@@ -25,15 +25,6 @@ function Hero() {
         <SectionBg3D buildScene={heroBgBuilder} />
         <div className="hero-inner">
           <div className="hero-copy">
-            <motion.div
-              className="section-kicker hero-kicker"
-              initial={{ opacity: 0, y: 18, rotate: -2 }}
-              animate={{ opacity: 1, y: 0, rotate: -1 }}
-              transition={{ duration: 0.5 }}
-            >
-              <FaStar /> Studio Digital Kreatif · Bekasi
-            </motion.div>
-
             <motion.h1
               className="hero-title"
               initial={{ opacity: 0, y: 28 }}

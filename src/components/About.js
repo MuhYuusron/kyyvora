@@ -52,7 +52,6 @@ function About() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="section-kicker about-kicker">Tentang Kyyvora</span>
             <h2 className="section-title">{content.about.title}</h2>
             <p className="about-description">{content.about.description}</p>
 

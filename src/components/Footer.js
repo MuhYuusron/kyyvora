@@ -106,7 +106,6 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Kyyvora. Semua hak dilindungi.</p>
-        <p className="footer-badge-pill">Dibuat dengan detail di Bekasi</p>
       </div>
     </footer>
   );
