@@ -1,40 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import { ContentProvider } from './context/ContentContext';
 import './App.css';
-import LoadingScreen from './components/LoadingScreen';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 
 function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 2000);
-  }, []);
-
   return (
     <ContentProvider>
       <Router>
         <div className="App">
-          <AnimatePresence>
-            {loading && <LoadingScreen />}
-          </AnimatePresence>
-          {!loading && (
-            <Routes>
-              <Route path="/" element={
+          <Routes>
+            <Route
+              path="/"
+              element={
                 <>
                   <Header />
                   <Home />
                   <Footer />
                 </>
-              } />
-            </Routes>
-          )}
+              }
+            />
+          </Routes>
         </div>
       </Router>
     </ContentProvider>
